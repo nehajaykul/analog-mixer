@@ -32,6 +32,15 @@ simulated in LTspice, and laid out in KiCad for JLCPCB fabrication.
 | Op-amps | NE5532 (signal path), TL072 (monitor path) |
 | PCB | 2-layer, JLCPCB fabrication |
 
+## Design Revisions: Post-Bringup
+
+Changes made during physical bring-up, based on measured circuit behavior vs. simulation.
+
+| Issue | Root Cause | Fix |
+|---|---|---|
+| The Traco TMR 6-1223 measured as producing only ±.5V instead of ±15V; it was being forced into overcurrent protection| Uncharged capacitors in the board were demanding an inrush of current upon start-up | Added a variable resistor between the Traco TMR 6-1223 ±15V outputs to the board ±15V nets, allowing the capacitors to charge slowly through the series resistance |
+| Op-amps 1 (Track A) and 3 (Track B) had outputs that were saturating to rail value| Capacitors C3, C7 (Track A) and C4, C8 (Track B) were charging through the op-amps' internal bias current | Shorted the capacitors, soldering the pads together; filter crossover frequencies remained intact|
+
 ## Repository Structure
 
 ```
@@ -39,5 +48,5 @@ simulated in LTspice, and laid out in KiCad for JLCPCB fabrication.
 /kicad       — KiCad schematic (.kicad_sch) and PCB layout (.kicad_pcb)
 /gerbers     — Fabrication files for JLCPCB 2-layer PCB production
 /docs        — Schematic PDF, simulation result plots, BOM
-README.md    — Project overview
+README.md    — Project overview & fixes
 ```
