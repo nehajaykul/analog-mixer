@@ -1,5 +1,7 @@
 # 2-Channel-Analog-DJ-Mixer
 
+Credentials: I like to DJ and I like to design circuits. Now I can DJ at home on my own board.
+
 A fully analog 2-channel DJ mixer designed from first principles, 
 simulated in LTspice, and laid out in KiCad for JLCPCB fabrication.
 
